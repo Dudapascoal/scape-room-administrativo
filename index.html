@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Escape Room - O Expediente em Perigo</title>
+
+<style>
+
+* {
+
+  box-sizing: border-box;
+
+  margin: 0;
+
+  padding: 0;
+
+}
+
+body {
+
+  font-family: Arial, sans-serif;
+
+  background: #080808;
+
+  color: #fff;
+
+  min-height: 100vh;
+
+  padding: 18px;
+
+}
+
+.container {
+
+  max-width: 850px;
+
+  margin: auto;
+
+}
+
+header {
+
+  text-align: center;
+
+  padding: 25px 5px;
+
+}
+
+.logo {
+
+  color: #FFD600;
+
+  font-size: 13px;
+
+  letter-spacing: 5px;
+
+  font-weight: bold;
+
+}
+
+header h1 {
+
+  color: #FFD600;
+
+  font-size: 36px;
+
+  margin: 12px 0;
+
+  letter-spacing: 3px;
+
+}
+
+header p {
+
+  color: #bdbdbd;
+
+}
+
+.panel {
+
+  background: #171717;
+
+  border: 1px solid #383838;
+
+  padding: 25px;
+
+  border-radius: 16px;
+
+  margin-top: 15px;
+
+  box-shadow: 0 12px 35px #0009;
+
+}
+
+h2 {
+
+  color: #FFD600;
+
+  margin-bottom: 15px;
+
+}
+
+p {
+
+  line-height: 1.65;
+
+}
+
+.hidden {
+
+  display: none !important;
+
+}
+
+.stats {
+
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 10px;
+
+  margin: 20px 0;
+
+}
+
+.stat {
+
+  background: #242424;
+
+  text-align: center;
+
+  padding: 13px 5px;
+
+  border-radius: 10px;
+
+  color: #bdbdbd;
+
+  font-size: 12px;
+
+  border: 1px solid #383838;
+
+}
+
+.stat strong {
+
+  display: block;
+
+  font-size: 22px;
+
+  color: #FFD600;
+
+  margin-top: 5px;
+
+}
+
+.timer-warning strong {
+
+  color: #ff6969;
+
+}
+
+.progress-bg {
+
+  background: #383838;
+
+  height: 8px;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  margin: 15px 0 22px;
+
+}
+
+.progress {
+
+  height: 100%;
+
+  width: 0;
+
+  background: #FFD600;
+
+  transition: .4s;
+
+}
+
+.tag {
+
+  color: #FFD600;
+
+  font-size: 12px;
+
+  font-weight: bold;
+
+  letter-spacing: 2px;
+
+  margin-bottom: 12px;
+
+}
+
+.scenario {
+
+  background: #242424;
+
+  border-left: 4px solid #FFD600;
+
+  padding: 16px;
+
+  border-radius: 8px;
+
+  margin: 15px 0 22px;
+
+  color: #e0e0e0;
+
+  line-height: 1.7;
+
+}
+
+.question {
+
+  font-size: 18px;
+
+  font-weight: bold;
+
+  margin-bottom: 18px;
+
+  line-height: 1.5;
+
+}
+
+.option {
+
+  display: block;
+
+  width: 100%;
+
+  padding: 15px;
+
+  margin: 10px 0;
+
+  border-radius: 10px;
+
+  border: 1px solid #484848;
+
+  background: #252525;
+
+  color: white;
+
+  text-align: left;
+
+  font-size: 15px;
+
+  cursor: pointer;
+
+  transition: .2s;
+
+}
+
+.option:hover {
+
+  background: #393300;
+
+  border-color: #FFD600;
+
+}
+
+.option:disabled {
+
+  cursor: default;
+
+  opacity: .8;
+
+}
+
+button.main {
+
+  width: 100%;
+
+  padding: 16px;
+
+  background: #FFD600;
+
+  color: #111;
+
+  font-weight: bold;
+
+  border: 0;
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  margin-top: 15px;
+
+  font-size: 15px;
+
+  transition: .2s;
+
+}
+
+button.main:hover {
+
+  background: #ffe65c;
+
+  transform: translateY(-2px);
+
+}
+
+.feedback {
+
+  display: none;
+
+  padding: 16px;
+
+  margin-top: 18px;
+
+  border-radius: 10px;
+
+  line-height: 1.6;
+
+}
+
+.good {
+
+  display: block;
+
+  background: #26351b;
+
+  color: #d8f5a2;
+
+  border: 1px solid #719b32;
+
+}
+
+.bad {
+
+  display: block;
+
+  background: #482020;
+
+  color: #ffd2d2;
+
+  border: 1px solid #a94a4a;
+
+}
+
+.clue {
+
+  background: #292500;
+
+  border: 1px dashed #FFD600;
+
+  padding: 15px;
+
+  margin-top: 12px;
+
+  border-radius: 10px;
+
+  text-align: center;
+
+  color: #FFD600;
+
+}
+
+.clue strong {
+
+  display: block;
+
+  font-size: 30px;
+
+  color: #FFD600;
+
+  letter-spacing: 8px;
+
+  margin-top: 6px;
+
+}
+
+input {
+
+  width: 100%;
+
+  background: #101010;
+
+  border: 2px solid #FFD600;
+
+  border-radius: 10px;
+
+  padding: 17px;
+
+  font-size: 26px;
+
+  color: #FFD600;
+
+  text-align: center;
+
+  letter-spacing: 12px;
+
+  margin: 12px 0;
+
+}
+
+footer {
+
+  text-align: center;
+
+  color: #888;
+
+  font-size: 12px;
+
+  padding: 25px 5px;
+
+}
+
+@media(max-width: 500px) {
+
+  header h1 {
+
+    font-size: 27px;
+
+  }
+
+  .panel {
+
+    padding: 18px;
+
+  }
+
+  .stats {
+
+    gap: 6px;
+
+  }
+
+  .stat strong {
+
+    font-size: 18px;
+
+  }
+
+}
+
+:root{color-scheme:dark;--gold:#e8bc70;--muted:#a5a4a0;--line:#ffffff19;--ink:#080a0d}
+body{font-family:Inter,Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#44321d 0%,transparent 48%),radial-gradient(ellipse at 100% 65%,#14232b 0%,transparent 48%),#080a0d;color:#f5f1e9;padding:clamp(16px,4vw,48px);min-height:100svh;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff03 3px 4px),linear-gradient(90deg,#0008,transparent 25% 75%,#0008)}
+.container{max-width:960px;position:relative}
+.filmbar{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:0 0 15px;color:var(--muted);font:10px/1.5 monospace;letter-spacing:2px;text-transform:uppercase}.live{color:var(--gold);display:flex;align-items:center;gap:8px}.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#e8bc70;box-shadow:0 0 14px #e8bc70}
+header{padding:clamp(32px,6vw,72px) 0 32px;text-align:center;position:relative}.logo{color:var(--gold);font-size:10px;letter-spacing:5px;font-weight:600}header h1{font-family:Impact,'Arial Narrow',sans-serif;font-weight:900;font-size:clamp(48px,11vw,108px);line-height:.95;letter-spacing:.035em;margin:18px 0 12px;color:#f5eee1;text-shadow:0 10px 40px #0009}header p{color:var(--gold);text-transform:uppercase;letter-spacing:clamp(2px,1vw,8px);font-size:clamp(10px,2vw,15px)}.chapter{margin-top:22px;color:var(--muted);font:10px monospace;letter-spacing:3px}
+.panel{position:relative;background:linear-gradient(145deg,#1b1d20f5,#101215fa);border:1px solid #b99a5c40;border-radius:5px;padding:clamp(20px,4vw,42px);box-shadow:0 30px 90px #0009;margin:0;animation:reveal .45s ease both}.panel::before{content:"";position:absolute;top:-1px;left:24px;width:72px;height:2px;background:var(--gold);box-shadow:0 0 20px #e8bc7080}h2{font-size:clamp(23px,4vw,36px);line-height:1.15;color:#f5eee1;letter-spacing:-.03em;margin-bottom:16px}p{color:#c2c2bf;line-height:1.7}.stats{gap:8px;margin:24px 0}.stat{background:#090b0e;border:1px solid var(--line);border-radius:3px;padding:18px 5px;color:var(--muted);font:10px monospace;letter-spacing:1.5px}.stat strong{color:var(--gold);font-size:clamp(20px,4vw,32px);font-family:monospace;font-variant-numeric:tabular-nums;letter-spacing:-1px;margin-top:8px}#timerBox{border-color:#e8bc7066;background:linear-gradient(135deg,#2c2116,#0b0d10)}.timer-warning{border-color:#ff6565!important;animation:alarm 1.5s infinite}.timer-warning strong{color:#ff7777}.progress-bg{height:3px;background:#ffffff12;margin:0 0 28px}.progress{background:var(--gold);box-shadow:0 0 12px #e8bc70}.tag{color:var(--gold);font:11px monospace;letter-spacing:2px;margin-bottom:14px}.scenario{background:#080a0d80;border-left:2px solid var(--gold);border-radius:0;padding:18px 20px;color:#c8c6c0;margin:18px 0 24px}.scenario strong{color:var(--gold);font:700 12px monospace;letter-spacing:2px}.question{font-size:clamp(17px,2.5vw,21px);color:#f5eee1}.option{background:#ffffff04;border:1px solid #ffffff20;border-radius:3px;padding:17px 18px;color:#e9e5dd;line-height:1.5;transition:background .2s,border .2s,transform .2s}.option:hover:not(:disabled){background:#e8bc7014;border-color:var(--gold);transform:translateX(3px)}button.main{background:linear-gradient(110deg,#f1d49b,#c79445);color:#17120b;border-radius:3px;padding:19px;font-size:12px;letter-spacing:2px;box-shadow:0 8px 30px #0005}button.main:hover{background:#ffe2a5;transform:translateY(-2px)}button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:4px}.feedback{border-radius:3px}.clue{border:1px dashed var(--gold);background:#e8bc700b;color:var(--gold);border-radius:3px;font:11px monospace;letter-spacing:2px}.clue strong{color:var(--gold);font-size:38px}input{border-color:var(--gold);color:var(--gold);border-radius:3px;font-family:monospace}footer{border-top:1px solid var(--line);margin-top:28px;padding:20px 0;color:#999;font:10px/1.6 monospace;letter-spacing:1px;text-transform:uppercase}.eyebrow{color:var(--gold);font:11px monospace;letter-spacing:3px;margin-bottom:16px}.mission-note{font-size:12px;letter-spacing:1px}.panel:not(.hidden) #roomTitle{animation:reveal .35s ease}@keyframes reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@keyframes alarm{50%{box-shadow:0 0 22px #ff65652a}}@media(max-width:500px){.filmbar{font-size:9px;letter-spacing:1px}.stat{letter-spacing:.5px;padding:13px 3px}.scenario{padding:14px}.option{padding:14px}.panel{padding:19px}header h1{font-size:clamp(43px,11vw,60px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.result-icon { width: 68px; height: 68px; display: grid; place-items: center; margin: 0 auto 20px; border: 1px solid rgba(255,214,0,.3); border-radius: 50%; color: #e5c76b; background: rgba(255,214,0,.035); }
+.result-icon svg { width: 32px; height: 32px; }
+#resultTitle, #resultText { text-align: center; }
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="filmbar"><span>ARQUIVO CONFIDENCIAL / 001</span><span class="live">MISSÃO ATIVA</span></div>
+<header>
+
+  <div class="logo">TREINAMENTO CORPORATIVO</div>
+
+  <h1>ESCAPE ROOM</h1>
+
+  <p>O Expediente em Perigo</p>
+<div class="chapter">OPERAÇÃO 01 &nbsp; / &nbsp; ACESSO RESTRITO</div>
+
+</header>
+
+<!-- INÍCIO -->
+
+<section id="intro" class="panel">
+
+  <div class="eyebrow">01 / BRIEFING DA OPERAÇÃO</div>
+<h2>Você está pronto para escapar?</h2>
+
+  <p>
+
+    Um problema no sistema comprometeu os processos da empresa.
+
+    Você terá 3 minutos para solucionar os desafios, encontrar
+
+    quatro pistas e descobrir a senha do cofre administrativo.
+
+  </p>
+
+  <div class="stats">
+
+    <div class="stat">DESAFIOS<strong>10</strong></div>
+
+    <div class="stat">TEMPO<strong>03:00</strong></div>
+
+    <div class="stat">PONTUAÇÃO<strong>1000</strong></div>
+
+  </div>
+
+  <div class="scenario">
+
+    <strong>MISSÃO:</strong><br>
+
+    Recupere as informações, resolva os problemas dos setores
+
+    e desbloqueie a saída antes que o tempo acabe.
+
+  </div>
+
+  <p class="mission-note">Prepare-se. Cada decisão importa!</p>
+
+  <button class="main" onclick="startGame()">
+
+    INICIAR MISSÃO →
+
+  </button>
+
+</section>
+
+<!-- JOGO -->
+
+<section id="game" class="panel hidden">
+
+  <div class="stats">
+
+    <div class="stat" id="timerBox">TEMPO<strong id="timer">03:00</strong></div>
+
+    <div class="stat">PONTOS<strong id="score">0</strong></div>
+
+    <div class="stat">ETAPA<strong id="stage">1/10</strong></div>
+
+  </div>
+
+  <div class="progress-bg">
+
+    <div class="progress" id="progress"></div>
+
+  </div>
+
+  <div class="tag" id="roomLabel">SALA 01</div>
+
+  <h2 id="roomTitle"></h2>
+
+  <div class="scenario" id="scenario"></div>
+
+  <div class="question" id="question"></div>
+
+  <div id="options"></div>
+
+  <div id="feedback" class="feedback"></div>
+
+  <div id="clue" class="clue hidden">
+
+    <span>PISTA DESCOBERTA!</span>
+
+    <strong id="clueNumber"></strong>
+
+  </div>
+
+  <button id="continueBtn" class="main hidden" onclick="nextStage()">
+
+    AVANÇAR →
+
+  </button>
+
+</section>
+
+<!-- RESULTADO -->
+
+<section id="result" class="panel hidden">
+
+  <div id="resultIcon" class="result-icon" aria-hidden="true"></div>
+  <h2 id="resultTitle"></h2>
+
+  <p id="resultText"></p>
+
+  <div class="stats">
+
+    <div class="stat">PONTUAÇÃO<strong id="finalScore"></strong></div>
+
+    <div class="stat">ETAPAS<strong id="finalStages"></strong></div>
+
+    <div class="stat">TEMPO<strong id="finalTime"></strong></div>
+
+  </div>
+
+  <div id="performance" class="scenario"></div>
+
+  <button class="main" onclick="restartGame()">
+
+    JOGAR NOVAMENTE ↻
+
+  </button>
+
+</section>
+
+<footer>
+
+  ESCAPE ROOM ADMINISTRATIVO | Aprender, atualizar e evoluir.
+
+</footer>
+
+</div>
+
+<script>
+
+// ===============================
+
+// BANCO DE DESAFIOS
+
+// ===============================
+
+const rooms = [
+
+{
+
+ title:"O Arquivo Perdido",
+
+ sector:"RECURSOS HUMANOS",
+
+ scenario:"O RH recebeu documentos de um novo colaborador. Os arquivos estão misturados e o gestor precisa encontrar rapidamente os dados de admissão.",
+
+ question:"Qual procedimento garante uma gestão documental mais eficiente?",
+
+ options:[
+
+  "Salvar tudo em uma única pasta sem identificação.",
+
+  "Classificar os documentos por categoria e padronizar os nomes.",
+
+  "Excluir os documentos que parecem antigos.",
+
+  "Compartilhar todos os arquivos com a equipe inteira."
+
+ ],
+
+ answer:1,
+
+ explanation:"A padronização facilita a localização, o controle e a segurança dos documentos."
+
+},
+
+{
+
+ title:"A Conta Bloqueada",
+
+ sector:"FINANCEIRO",
+
+ scenario:"Três notas fiscais apresentam os seguintes valores: R$ 450, R$ 320 e R$ 230. O sistema registrou R$ 1.100.",
+
+ question:"Qual é o valor correto que deveria aparecer no sistema?",
+
+ options:[
+
+  "R$ 900,00",
+
+  "R$ 1.100,00",
+
+  "R$ 1.000,00",
+
+  "R$ 950,00"
+
+ ],
+
+ answer:2,
+
+ explanation:"450 + 320 + 230 = R$ 1.000,00. É necessário corrigir a divergência antes da aprovação.",
+
+ clue:"1"
+
+},
+
+{
+
+ title:"O Pedido Urgente",
+
+ sector:"COMPRAS",
+
+ scenario:"Um gestor solicita uma compra urgente, mas o pedido está sem quantidade especificada e sem aprovação.",
+
+ question:"O que você deve fazer?",
+
+ options:[
+
+  "Realizar a compra imediatamente.",
+
+  "Estimar a quantidade e finalizar o pedido.",
+
+  "Solicitar os dados faltantes e a aprovação necessária.",
+
+  "Ignorar a solicitação."
+
+ ],
+
+ answer:2,
+
+ explanation:"Um processo de compras precisa de informações completas e das aprovações previstas."
+
+},
+
+{
+
+ title:"O E-mail Suspeito",
+
+ sector:"TECNOLOGIA",
+
+ scenario:"Você recebe uma mensagem solicitando sua senha corporativa para uma suposta atualização do sistema.",
+
+ question:"Qual atitude é a mais segura?",
+
+ options:[
+
+  "Enviar a senha para evitar bloqueios.",
+
+  "Confirmar a solicitação por canais oficiais e não compartilhar a senha.",
+
+  "Enviar a senha apenas para o remetente.",
+
+  "Repassar o e-mail para todos os colegas."
+
+ ],
+
+ answer:1,
+
+ explanation:"Senhas são pessoais. Solicitações suspeitas devem ser verificadas por canais oficiais.",
+
+ clue:"1"
+
+},
+
+{
+
+ title:"Corrida Contra o Tempo",
+
+ sector:"PRODUTIVIDADE",
+
+ scenario:"Você possui três tarefas: preparar um documento para uma reunião em 15 minutos, entregar um relatório que vence hoje e organizar arquivos sem prazo imediato.",
+
+ question:"Qual é a melhor estratégia?",
+
+ options:[
+
+  "Começar pela organização dos arquivos.",
+
+  "Priorizar o documento da reunião, depois o relatório e, por último, os arquivos.",
+
+  "Fazer todas as tarefas ao mesmo tempo.",
+
+  "Ignorar o documento da reunião."
+
+ ],
+
+ answer:1,
+
+ explanation:"A priorização deve considerar urgência, importância e prazos."
+
+},
+
+{
+
+ title:"A Planilha Misteriosa",
+
+ sector:"EXCEL",
+
+ scenario:"Você precisa somar automaticamente os valores das células B2 até B10 em uma planilha.",
+
+ question:"Qual fórmula deve ser utilizada no Excel?",
+
+ options:[
+
+  "=SOMA(B2:B10)",
+
+  "=CONTAR(B2:B10)",
+
+  "=MÉDIA(B2:B10)",
+
+  "=JUNTAR(B2:B10)"
+
+ ],
+
+ answer:0,
+
+ explanation:"A função SOMA adiciona os valores do intervalo selecionado.",
+
+ clue:"0"
+
+},
+
+{
+
+ title:"Dados Confidenciais",
+
+ sector:"LGPD",
+
+ scenario:"Um colega de outro setor solicita uma planilha com dados pessoais de clientes, mas não apresenta justificativa para o acesso.",
+
+ question:"Como você deve agir?",
+
+ options:[
+
+  "Enviar a planilha imediatamente.",
+
+  "Compartilhar somente pelo WhatsApp.",
+
+  "Verificar a autorização e a finalidade do acesso antes de compartilhar.",
+
+  "Publicar a planilha em uma pasta aberta."
+
+ ],
+
+ answer:2,
+
+ explanation:"Dados pessoais devem ser tratados com finalidade legítima, segurança e controle de acesso."
+
+},
+
+{
+
+ title:"Comunicação Empresarial",
+
+ sector:"COMUNICAÇÃO",
+
+ scenario:"Você precisa enviar um e-mail profissional solicitando a aprovação de um relatório ao gestor.",
+
+ question:"Qual assunto é o mais adequado?",
+
+ options:[
+
+  "Oi, olha isso!",
+
+  "URGENTE!!!",
+
+  "Relatório – Solicitação de aprovação",
+
+  "Preciso de uma resposta."
+
+ ],
+
+ answer:2,
+
+ explanation:"Um assunto claro e objetivo facilita a identificação e o tratamento da solicitação.",
+
+ clue:"5"
+
+},
+
+{
+
+ title:"Estoque em Alerta",
+
+ sector:"CONTROLE DE ESTOQUE",
+
+ scenario:"O sistema registra 150 unidades de um material, mas a contagem física identificou apenas 135.",
+
+ question:"Qual deve ser a primeira providência?",
+
+ options:[
+
+  "Alterar o estoque sem verificar.",
+
+  "Investigar a divergência e conferir as movimentações.",
+
+  "Ignorar a diferença.",
+
+  "Realizar um novo pedido imediatamente."
+
+ ],
+
+ answer:1,
+
+ explanation:"A conferência das movimentações permite identificar erros, perdas ou registros incorretos."
+
+}
+
+];
+
+// ===============================
+
+// VARIÁVEIS
+
+// ===============================
+
+let current = 0;
+
+let score = 0;
+
+let timeLeft = 180;
+
+let timerInterval;
+
+let answered = false;
+
+let firstTry = false;
+
+let collectedClues = [];
+
+let completed = 0;
+
+// SENHA FINAL
+
+let secretCode = "1105";
+let activeRooms = [];
+function shuffle(items) {
+ const copy = [...items];
+ for (let i = copy.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [copy[i], copy[j]] = [copy[j], copy[i]];
+ }
+ return copy;
+}
+
+// ===============================
+
+// INICIAR
+
+// ===============================
+
+function startGame() {
+ activeRooms = shuffle(rooms).map(room => {
+  const order = shuffle(room.options.map((_, i) => i));
+  return {...room, options: order.map(i => room.options[i]), answer: order.indexOf(room.answer)};
+ });
+ secretCode = activeRooms.filter(room => room.clue).map(room => room.clue).join("");
+
+ document.getElementById("intro").classList.add("hidden");
+
+ document.getElementById("result").classList.add("hidden");
+
+ document.getElementById("game").classList.remove("hidden");
+
+ current = 0;
+
+ score = 0;
+
+ timeLeft = 180;
+
+ document.getElementById("timer").textContent = "03:00";
+ document.getElementById("timerBox").classList.remove("timer-warning");
+ answered = false;
+
+ collectedClues = [];
+
+ completed = 0;
+
+ clearInterval(timerInterval);
+
+ updateStats();
+
+ showStage();
+
+ timerInterval = setInterval(() => {
+
+  timeLeft--;
+
+  let min = Math.floor(timeLeft / 60);
+
+  let sec = timeLeft % 60;
+
+  document.getElementById("timer").textContent =
+
+   String(min).padStart(2,"0") + ":" +
+
+   String(sec).padStart(2,"0");
+
+  if(timeLeft <= 60) {
+
+   document.getElementById("timerBox").classList.add("timer-warning");
+
+  }
+
+  if(timeLeft <= 0) {
+
+   finish(false);
+
+  }
+
+ },1000);
+
+}
+
+// ===============================
+
+// MOSTRAR DESAFIO
+
+// ===============================
+
+function showStage() {
+
+ answered = false;
+
+ firstTry = true;
+
+ const room = activeRooms[current];
+
+ document.getElementById("roomLabel").textContent =
+
+  "SALA " + String(current+1).padStart(2,"0") +
+
+  " • " + room.sector;
+
+ document.getElementById("roomTitle").textContent = room.title;
+
+ document.getElementById("scenario").textContent = room.scenario;
+
+ document.getElementById("question").textContent = room.question;
+
+ document.getElementById("feedback").className = "feedback";
+
+ document.getElementById("feedback").textContent = "";
+
+ document.getElementById("clue").classList.add("hidden");
+
+ document.getElementById("continueBtn").classList.add("hidden");
+
+ const options = document.getElementById("options");
+
+ options.innerHTML = "";
+
+ room.options.forEach((option,index) => {
+
+  const button = document.createElement("button");
+
+  button.className = "option";
+
+  button.textContent =
+
+   String.fromCharCode(65+index) + " — " + option;
+
+  button.onclick = () => checkAnswer(index);
+
+  options.appendChild(button);
+
+ });
+
+ updateStats();
+
+}
+
+// ===============================
+
+// VERIFICAR RESPOSTA
+
+// ===============================
+
+function checkAnswer(choice) {
+
+ if(answered) return;
+
+ const room = activeRooms[current];
+
+ const buttons = document.querySelectorAll(".option");
+
+ const feedback = document.getElementById("feedback");
+
+ if(choice === room.answer) {
+
+  answered = true;
+
+  completed++;
+
+  if(firstTry) score += 100;
+
+  buttons.forEach(b => b.disabled = true);
+
+  buttons[room.answer].style.border = "2px solid #70dfbc";
+
+  feedback.className = "feedback good";
+
+  feedback.textContent =
+
+   "✓ DESAFIO CONCLUÍDO! " + room.explanation;
+
+  if(room.clue) {
+
+   collectedClues.push(room.clue);
+
+   document.getElementById("clueNumber").textContent =
+
+    room.clue;
+
+   document.getElementById("clue").classList.remove("hidden");
+
+  }
+
+  document.getElementById("continueBtn").classList.remove("hidden");
+
+  document.getElementById("continueBtn").textContent =
+
+   current === activeRooms.length-1 ? "ABRIR COFRE →" : "PRÓXIMA SALA →";
+
+  updateStats();
+
+ } else {
+
+  firstTry = false;
+
+  feedback.className = "feedback bad";
+
+  feedback.textContent =
+
+   "✗ NÃO FOI DESSA VEZ! Revise a situação e tente novamente. " +
+
+   "Dica: " + room.explanation;
+
+  buttons[choice].disabled = true;
+
+  buttons[choice].style.border = "2px solid #e87979";
+
+ }
+
+}
+
+// ===============================
+
+// AVANÇAR
+
+// ===============================
+
+function nextStage() {
+
+ current++;
+
+ if(current < activeRooms.length) {
+
+  showStage();
+
+ } else {
+
+  showFinalChallenge();
+
+ }
+
+}
+
+// ===============================
+
+// COFRE FINAL
+
+// ===============================
+
+function showFinalChallenge() {
+
+ answered = false;
+
+ document.getElementById("roomLabel").textContent =
+
+  "DESAFIO FINAL • COFRE ADMINISTRATIVO";
+
+ document.getElementById("roomTitle").textContent =
+
+  "A última fechadura!";
+
+ document.getElementById("scenario").textContent =
+
+  "Você concluiu os nove desafios e encontrou quatro pistas numéricas. " +
+
+  "Agora precisa organizá-las na ordem em que foram descobertas para abrir o cofre.";
+
+ document.getElementById("question").textContent =
+
+  "Qual é a senha de quatro dígitos?";
+
+ document.getElementById("options").innerHTML = `
+
+  <input id="codeInput" type="text" inputmode="numeric"
+
+  maxlength="4" placeholder="••••" autocomplete="off">
+
+  <button class="main" onclick="checkCode()">DESBLOQUEAR COFRE</button>
+
+ `;
+
+ document.getElementById("feedback").className = "feedback";
+
+ document.getElementById("feedback").textContent = "";
+
+ document.getElementById("clue").classList.add("hidden");
+
+ document.getElementById("continueBtn").classList.add("hidden");
+
+ document.getElementById("progress").style.width = "100%";
+
+ document.getElementById("stage").textContent = "10/10";
+
+}
+
+// ===============================
+
+// CONFERIR SENHA
+
+// ===============================
+
+function checkCode() {
+
+ const input = document.getElementById("codeInput");
+
+ const feedback = document.getElementById("feedback");
+
+ if(input.value === secretCode) {
+
+  score += 100;
+
+  feedback.className = "feedback good";
+
+  feedback.textContent =
+
+   "COFRE DESBLOQUEADO! Você recuperou os dados da empresa!";
+
+  document.getElementById("options").innerHTML = "";
+
+  const button = document.createElement("button");
+
+  button.className = "main";
+
+  button.textContent = "CONCLUIR MISSÃO";
+
+  button.onclick = () => finish(true);
+
+  document.getElementById("options").appendChild(button);
+
+  updateStats();
+
+ } else {
+
+  feedback.className = "feedback bad";
+
+  feedback.textContent =
+
+   "Senha incorreta! Organize novamente as quatro pistas.";
+
+  input.value = "";
+
+  input.focus();
+
+ }
+
+}
+
+// ===============================
+
+// ATUALIZAR INDICADORES
+
+// ===============================
+
+function updateStats() {
+
+ document.getElementById("score").textContent = score;
+
+ document.getElementById("stage").textContent =
+
+  Math.min(current+1,10) + "/10";
+
+ document.getElementById("progress").style.width =
+
+  (completed / 10 * 100) + "%";
+
+}
+
+// ===============================
+
+// RESULTADO
+
+// ===============================
+
+function finish(success) {
+ document.getElementById("resultIcon").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${success ? '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2M12 15v2"/>' : '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'}</svg>`;
+
+ clearInterval(timerInterval);
+
+ document.getElementById("game").classList.add("hidden");
+
+ document.getElementById("result").classList.remove("hidden");
+
+ document.getElementById("finalScore").textContent =
+
+  score + " / 1000";
+
+ document.getElementById("finalStages").textContent =
+
+  success ? "10/10" : completed + "/10";
+
+ let min = Math.floor(timeLeft/60);
+
+ let sec = timeLeft%60;
+
+ document.getElementById("finalTime").textContent =
+
+  String(min).padStart(2,"0") + ":" +
+
+  String(sec).padStart(2,"0");
+
+ if(success) {
+
+  document.getElementById("resultTitle").textContent =
+
+   "MISSÃO CUMPRIDA!";
+
+  document.getElementById("resultText").textContent =
+
+   "Parabéns! Você escapou do escritório e recuperou os processos administrativos.";
+
+ } else {
+
+  document.getElementById("resultTitle").textContent =
+
+   "TEMPO ESGOTADO!";
+
+  document.getElementById("resultText").textContent =
+
+   "O expediente chegou ao fim antes de você concluir a missão. Continue treinando!";
+
+ }
+
+ let performance = "";
+
+ if(score >= 900) {
+
+  performance = "EXCELENTE! Você demonstrou ótimo domínio das rotinas administrativas.";
+
+ } else if(score >= 700) {
+
+  performance = "MUITO BOM! Você possui bons conhecimentos, mas ainda pode aprimorar alguns processos.";
+
+ } else if(score >= 400) {
+
+  performance = "EM DESENVOLVIMENTO! Algumas competências precisam de atualização.";
+
+ } else {
+
+  performance = "PRECISA DE ATUALIZAÇÃO! Recomendamos reforçar os conhecimentos administrativos.";
+
+ }
+
+ document.getElementById("performance").textContent =
+
+  "AVALIAÇÃO DE DESEMPENHO: " + performance;
+
+}
+
+// ===============================
+
+// REINICIAR
+
+// ===============================
+
+function restartGame() {
+
+ clearInterval(timerInterval);
+
+ document.getElementById("result").classList.add("hidden");
+
+ document.getElementById("intro").classList.remove("hidden");
+
+ document.getElementById("timerBox").classList.remove("timer-warning");
+
+}
+
+</script>
+
+</body>
+
+</html>
