@@ -908,7 +908,7 @@ let completed = 0;
 
 // SENHA FINAL
 
-let secretCode = "1105";
+const secretCode = "1105";
 let activeRooms = [];
 function shuffle(items) {
  const copy = [...items];
@@ -930,7 +930,7 @@ function startGame() {
   const order = shuffle(room.options.map((_, i) => i));
   return {...room, options: order.map(i => room.options[i]), answer: order.indexOf(room.answer)};
  });
- secretCode = activeRooms.filter(room => room.clue).map(room => room.clue).join("");
+
 
  document.getElementById("intro").classList.add("hidden");
 
@@ -1082,11 +1082,12 @@ function checkAnswer(choice) {
 
   if(room.clue) {
 
-   collectedClues.push(room.clue);
+   const digit = secretCode[collectedClues.length];
+   collectedClues.push(digit);
 
    document.getElementById("clueNumber").textContent =
 
-    room.clue;
+    digit;
 
    document.getElementById("clue").classList.remove("hidden");
 
